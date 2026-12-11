@@ -19,22 +19,29 @@ def rpc(method, params):
     with urllib.request.urlopen(req, timeout=90) as r:
         return json.load(r)
 
-def block(slot, tries=4):
+def block(slot, tries=6):
+    """Return (slot, block, status): ok, skipped (never produced) or failed."""
     for a in range(tries):
         try:
             d = rpc("getBlock", [slot, {"encoding": "json", "transactionDetails": "full",
                                         "maxSupportedTransactionVersion": 1, "rewards": False}])
-            return slot, d.get("result")
+            if "error" in d:
+                if d["error"].get("code") == -32007:
+                    return slot, None, "skipped"
+                raise RuntimeError(d["error"].get("message", "rpc error"))
+            return slot, d.get("result"), "ok"
         except Exception:
-            time.sleep(1 + a)
-    return slot, None
+            time.sleep(0.5 + a)
+    return slot, None, "failed"
 
 def scan(start, end):
-    found, missing = [], []
+    found, missing, skipped = [], [], []
     slots = list(range(start, end + 1))
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        for i, (slot, blk) in enumerate(pool.map(block, slots)):
-            if blk is None:
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for i, (slot, blk, status) in enumerate(pool.map(block, slots)):
+            if status == "skipped":
+                skipped.append(slot); continue
+            if status != "ok" or blk is None:
                 missing.append(slot); continue
             for tx in blk.get("transactions", []):
                 msg = tx["transaction"]["message"]
@@ -54,11 +61,12 @@ def scan(start, end):
                                       "accounts": [keys[j] for j in ix.get("accounts", [])]})
             if i % 100 == 0:
                 print(f"{i}/{len(slots)} blocks, {len(found)} creations", flush=True)
-    return found, missing
+    return found, missing, skipped
 
 if __name__ == "__main__":
     start, end = int(sys.argv[1]), int(sys.argv[2])
-    found, missing = scan(start, end)
-    json.dump({"range": [start, end], "creations": found, "missing_blocks": missing},
-              open(f"scan/creations_{start}_{end}.json", "w"), indent=1)
-    print(f"done: {len(found)} creations, {len(missing)} blocks unavailable in {start}-{end}")
+    found, missing, skipped = scan(start, end)
+    json.dump({"range": [start, end], "creations": found, "skipped_slots": skipped,
+               "failed_blocks": missing}, open(f"scan/creations_{start}_{end}.json", "w"), indent=1)
+    print(f"done: {len(found)} creations, {len(skipped)} skipped slots, "
+          f"{len(missing)} failed blocks in {start}-{end}")
