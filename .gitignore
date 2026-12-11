@@ -1,5 +1,7 @@
 hist/
 hist365/
+hist365p/
 gen/
 __pycache__/
+.pytest_cache/
 *.pyc

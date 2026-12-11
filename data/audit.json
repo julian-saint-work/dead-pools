@@ -1,0 +1,38 @@
+{
+ "window": {
+  "from": 20434,
+  "to": 20798
+ },
+ "tokens": {
+  "usable": 341,
+  "visible_at_end": 192,
+  "not_visible": 149
+ },
+ "excluded": {
+  "only": 49,
+  "no": 10
+ },
+ "all_tokens": {
+  "end_equity": 262.67,
+  "return_pct": -73.73,
+  "start_cash": 1000.0,
+  "cash": 137.55,
+  "filled": 832,
+  "unfilled": 114,
+  "unresolved": 253,
+  "assumed_value": 125.12,
+  "positions_open": 26
+ },
+ "survivors_only": {
+  "end_equity": 286.45,
+  "return_pct": -71.35,
+  "start_cash": 1000.0,
+  "cash": 190.84,
+  "filled": 669,
+  "unfilled": 69,
+  "unresolved": 103,
+  "assumed_value": 95.61,
+  "positions_open": 9
+ },
+ "gap_points": 2.38
+}

@@ -1,66 +1,62 @@
 # Dead Pools
 
-A survivorship-aware backtester for Solana. You backtest a strategy twice: once on the pairs a screener shows you today, and once on everything that existed in the period — including the tokens that died. The difference is the number nobody publishes.
+A survivorship-aware backtester for Solana. Run a rule twice: once on the tokens a screener shows you today, and once on every token that existed in the window — including the ones that stopped trading. The difference is the number nobody publishes.
 
-**Status:** in progress. Engine and first cohort measurement are here; the web app, rule picker and public scoreboard are being built for the Long Tail submission (closes 15 Dec 2026).
+**Status:** engine and audit built and reproducible. Web app, seeded strategies and the public scoreboard are next. Long Tail submission closes 15 Dec 2026.
 
-## Why
+## What it does
 
-Every Solana backtest you have seen was run on tokens that still trade, because that is what a screener lists. Tokens that rugged, died or were delisted are absent — and they are disproportionately losers. The result is a strategy that looks profitable because its failures were deleted.
+- One cash ledger. An order that could not have filled leaves cash untouched; it does not silently earn the price move.
+- Simultaneous positions reconcile to one portfolio balance.
+- A sale that could not happen is recorded as **unresolved** — recovered cash and assumed residual value kept apart, never merged into a return.
+- Every excluded token is counted with a reason: no file, API error, or fewer than 30 usable days.
 
-Survivorship bias is well understood in equities (CRSP, Norgate) and documented for crypto data generally. What is missing is a tool that treats the dead as part of the universe by default, checks whether an order could actually have filled, and states a verdict.
+## Results (11 Dec 2026)
 
-## First measurement (11 Dec 2026)
+### Paired audit — 400 sampled Solana tokens, 365-day window
 
-Sample: 80 Solana tokens from CoinGecko — 40 that still have market data and 40 that no longer do. 90 days of hourly prices, equal weight.
+Same rule, same dates, same $1,000 bankroll, run twice. 341 tokens had at least 30 usable days; 114 were not tradable at the end.
 
-Buy and hold over the window:
+| run | return |
+| --- | --- |
+| all tokens | −73.73% |
+| only tokens still tradable at the end | −71.35% |
+| **gap** | **2.38 points** |
 
-| cohort | n | mean | median | wiped out (< -90%) |
-| --- | --- | --- | --- | --- |
-| survivors | 40 | −17.4% | −18.2% | 0 |
-| dead / unlisted | 36 | −47.8% | −48.7% | 3 |
-| all | 76 | −31.8% | −37.5% | 3 |
+Momentum's gap is small. That is a finding, not a failure: a rule that keeps rotating into whatever is alive wears the bias as a costume.
 
-Momentum rule, 7-day lookback, 7-day hold, 5 bps per side:
+### Buy and hold, token by token, same window
 
-- survivors only: **−1.98%**
-- including the dead: **−24.77%**
+| cohort | n | mean | median |
+| --- | --- | --- | --- |
+| visible at the end | 227 | −54.17% | −75.79% |
+| not tradable by the end | 114 | −70.07% | −87.01% |
+| all | 341 | −59.49% | −76.45% |
 
-Four tokens in the dead cohort had no price history at all and were excluded; counting them as total losses moves the "all" mean to −35.2%. That range, not a single figure, is the honest result.
+**Gap: 15.9 points on the mean, 11.2 on the median.** The bias lives in the universe; a churning strategy can hide it.
 
-## Cohort check (365-day history, daily bars)
+### Earlier 80-token check (superseded, kept for honesty)
 
-Cohorts frozen by first observed price before outcomes were examined: A = 180–365 days old, B = 30–180 days old. Same rule: $1,000 order, 21-day hold, 5 bps fee, 25 bps impact, a trade is a **no-fill** when the order exceeds 5% of that day's dollar volume, and a 10% haircut is applied when the exit day is not tradable.
+Corrected momentum run with the ledger engine: −21.55% survivors vs −33.91% including the dead, a 12.4-point gap. The earlier −1.98% / −24.77% figures were produced by an engine that gave unfilled entries a return and compounded simultaneous positions wrongly; they are withdrawn.
 
-| cohort | n | mean | median | no-fill entries | no-fill exits | unrecoverable |
-| --- | --- | --- | --- | --- | --- | --- |
-| A (older) | 61 | +29.97% | −12.50% | 31 | 33 | 1 |
-| B (newer) | 13 | −52.14% | −99.12% | 2 | 8 | 1 |
+## Method and limits
 
-Two things worth reading carefully. The **median** falls from −12.5% to −99.1% between cohorts, which is the survivorship story. And **half of the older cohort could not absorb a $1,000 order** without exceeding 5% of a day's volume — a liquidity finding that a price-only backtest hides entirely.
+- Prices, volumes and coin lists: CoinGecko API.
+- Launch dates are not available (`genesis_date` null for all 71 tokens checked), so eligibility uses first observed price, documented as a proxy.
+- Fills are modelled, not observed: one participation rule (5% of that day's dollar volume), no order book.
+- The universe is coin-level, not pool-level. CoinGecko's coverage gap — most newly traded Solana pool tokens are not in its coin list — biases the sample the other way, and the README says so.
+- No live trading, no wallet, no keys in the repo.
 
-## Method, and what it does not claim
-
-- Prices, market caps and volumes come from CoinGecko's public API.
-- Launch dates are not available for most of these tokens (`genesis_date` was null for all 71 fetched), so cohorts use first observed price as a documented proxy.
-- Fills are modelled, not observed: no order book, no slippage curve, one participation rule.
-- No live trading, no wallet, no keys.
-
-## Run it
+## Reproduce
 
 ```bash
-python3 src/fetch_hist.py     # 90-day hourly history for the sample
-python3 src/backtest.py       # buy-and-hold and momentum, both universes
-python3 src/fetch_365.py      # 365-day daily history
-python3 src/cohorts.py        # cohort check with fills and no-fills
+export COINGECKO_KEY=...        # Analyst plan; omit to use the public host slowly
+python3 src/fetch_universe.py   # rebuild sol_list.json, markets250.json, universe.json
+python3 src/fetch_365.py        # 365-day daily history for the universe
+python3 src/audit.py            # paired audit, writes data/audit.json
+python3 -m pytest -q tests/     # four money invariants
 ```
 
-CoinGecko's public limit is roughly one request every 10–15 seconds; the fetches cache to disk and resume.
+## Licence
 
-## Next
-
-- Widen the universe beyond 80 tokens.
-- Rule picker with published, seed strategies.
-- Public scoreboard: survival-adjusted return and a Real / Fragile / Fake verdict per strategy.
-- Three-minute demo where a judge submits a rule and watches the gap appear.
+MIT.
