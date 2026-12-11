@@ -1,0 +1,5 @@
+hist/
+hist365/
+gen/
+__pycache__/
+*.pyc

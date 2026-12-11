@@ -1,0 +1,22 @@
+{
+ "A_older": {
+  "n": 61,
+  "mean": 29.97,
+  "median": -12.5,
+  "no_fill_in": 31,
+  "no_fill_out": 33,
+  "unrecoverable": 1,
+  "worst": -100.0,
+  "best": 2305.58
+ },
+ "B_newer": {
+  "n": 13,
+  "mean": -52.14,
+  "median": -99.12,
+  "no_fill_in": 2,
+  "no_fill_out": 8,
+  "unrecoverable": 1,
+  "worst": -100.0,
+  "best": 43.57
+ }
+}

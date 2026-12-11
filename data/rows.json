@@ -1,0 +1,482 @@
+[
+ {
+  "group": "alive",
+  "id": "ac-milan-fan-token",
+  "ret": -0.38047715893188827,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "international-stable-currency",
+  "ret": 0.04067166454965565,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "suku",
+  "ret": -0.2858436107539488,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "zar-universal",
+  "ret": -0.06452115664333491,
+  "points": 1857
+ },
+ {
+  "group": "alive",
+  "id": "sat-rush",
+  "ret": 0.18400584853460744,
+  "points": 2064
+ },
+ {
+  "group": "alive",
+  "id": "jd-com-ondo-tokenized-stock",
+  "ret": -0.004976755877698413,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "metaplex",
+  "ret": 0.229448644801733,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "troll-2",
+  "ret": -0.5732406615353611,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "the-last-play",
+  "ret": -0.24056147946959294,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "bluzo",
+  "ret": -0.2698409769466116,
+  "points": 554
+ },
+ {
+  "group": "alive",
+  "id": "tesla-backpack-securities",
+  "ret": -0.0785178190936503,
+  "points": 1243
+ },
+ {
+  "group": "alive",
+  "id": "genius-token",
+  "ret": -0.6200795608355015,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "ishares-20-year-treasury-bond-etf-ondo-tokenized-etf",
+  "ret": 0.012306742695808337,
+  "points": 2150
+ },
+ {
+  "group": "alive",
+  "id": "the-vault-staked-sol",
+  "ret": -0.4307026496964871,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "arsenal-fan-token",
+  "ret": -0.40510996283371725,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "ondo-high-income-powered-by-blackrock",
+  "ret": -0.008460238038970225,
+  "points": 1813
+ },
+ {
+  "group": "alive",
+  "id": "okx-wrapped-btc",
+  "ret": -0.39582784539231264,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "nasdaq-xstock",
+  "ret": -0.11642337994088181,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "wrapped-rbnt",
+  "ret": -0.23044357287685713,
+  "points": 1828
+ },
+ {
+  "group": "alive",
+  "id": "wojak-4",
+  "ret": -0.32935818537274775,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "onyc",
+  "ret": 0.02423354063550942,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "constellation-energy-ondo-tokenized-stock",
+  "ret": -0.16538491932901622,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "real-4",
+  "ret": 0.6870316302037216,
+  "points": 1918
+ },
+ {
+  "group": "alive",
+  "id": "ishares-ethereum-trust-ondo-tokenized",
+  "ret": -0.42514989591535535,
+  "points": 1765
+ },
+ {
+  "group": "alive",
+  "id": "op_cat",
+  "ret": 0.3469615788824447,
+  "points": 61
+ },
+ {
+  "group": "alive",
+  "id": "million",
+  "ret": -0.01915627509617346,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "nosana",
+  "ret": -0.03296138531530468,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "ishares-flexible-income-active-etf-ondo-tokenized-etf",
+  "ret": -0.009629607854010236,
+  "points": 998
+ },
+ {
+  "group": "alive",
+  "id": "ethena",
+  "ret": -0.3172224622781903,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "roaland-core",
+  "ret": -0.4603013579366564,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "msol",
+  "ret": -0.43182207939859407,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "geodnet",
+  "ret": -0.1209953884190954,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "usdtb",
+  "ret": -0.00042444546314091003,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "catwifhat-2",
+  "ret": -0.6179363293395296,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "coreweave-ondo-tokenized",
+  "ret": -0.5022430182046366,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "pancakeswap-token",
+  "ret": -0.40032202409362605,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "visa-ondo-tokenized-stock",
+  "ret": 0.27759954532770204,
+  "points": 1813
+ },
+ {
+  "group": "alive",
+  "id": "marvell-technology-ondo-tokenized-stock",
+  "ret": -0.38363450431085055,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "mcdonald-s-ondo-tokenized-stock",
+  "ret": 0.1087832385015084,
+  "points": 2160
+ },
+ {
+  "group": "alive",
+  "id": "pundu",
+  "ret": -0.4385986646490092,
+  "points": 1190
+ },
+ {
+  "group": "dead",
+  "id": "doge-on-solana",
+  "ret": -0.4199563461015394,
+  "points": 612
+ },
+ {
+  "group": "dead",
+  "id": "ptc-xstock",
+  "ret": null,
+  "points": 0
+ },
+ {
+  "group": "dead",
+  "id": "feed-the-world",
+  "ret": -0.5558163863551631,
+  "points": 659
+ },
+ {
+  "group": "dead",
+  "id": "teledyne-technologies-xstock",
+  "ret": null,
+  "points": 0
+ },
+ {
+  "group": "dead",
+  "id": "harvy",
+  "ret": -0.05032659127001182,
+  "points": 152
+ },
+ {
+  "group": "dead",
+  "id": "pipeiq",
+  "ret": -0.3400615390503905,
+  "points": 166
+ },
+ {
+  "group": "dead",
+  "id": "501-token",
+  "ret": -0.27548999944700225,
+  "points": 288
+ },
+ {
+  "group": "dead",
+  "id": "the-shrimp-army",
+  "ret": -0.5374865417454325,
+  "points": 927
+ },
+ {
+  "group": "dead",
+  "id": "bitcoinx-3",
+  "ret": -0.8527135058688519,
+  "points": 1444
+ },
+ {
+  "group": "dead",
+  "id": "nyla-ai",
+  "ret": -0.48957397770130506,
+  "points": 274
+ },
+ {
+  "group": "dead",
+  "id": "the-imperfect-coin",
+  "ret": -0.24465470194941152,
+  "points": 795
+ },
+ {
+  "group": "dead",
+  "id": "golddigger",
+  "ret": -0.33552581240096824,
+  "points": 447
+ },
+ {
+  "group": "dead",
+  "id": "memestock",
+  "ret": -0.6147058813316626,
+  "points": 1210
+ },
+ {
+  "group": "dead",
+  "id": "roastmaster9000",
+  "ret": -0.4888669787452745,
+  "points": 249
+ },
+ {
+  "group": "dead",
+  "id": "bitcat-2",
+  "ret": -0.6879384552560164,
+  "points": 1066
+ },
+ {
+  "group": "dead",
+  "id": "vida-global-cto",
+  "ret": -0.992999584903881,
+  "points": 2160
+ },
+ {
+  "group": "dead",
+  "id": "free-republic-of-verdis",
+  "ret": -0.34505580092379773,
+  "points": 1690
+ },
+ {
+  "group": "dead",
+  "id": "ibiza-final-boss",
+  "ret": -0.6593127474130447,
+  "points": 1881
+ },
+ {
+  "group": "dead",
+  "id": "farm2",
+  "ret": -0.4940389459673503,
+  "points": 232
+ },
+ {
+  "group": "dead",
+  "id": "pqc-market",
+  "ret": -0.9454717524778482,
+  "points": 1519
+ },
+ {
+  "group": "dead",
+  "id": "gunicorn",
+  "ret": -0.6895572130633179,
+  "points": 1478
+ },
+ {
+  "group": "dead",
+  "id": "amelia-the-patriot",
+  "ret": -0.6158341439388751,
+  "points": 776
+ },
+ {
+  "group": "dead",
+  "id": "bapcat",
+  "ret": -0.5124511941010402,
+  "points": 424
+ },
+ {
+  "group": "dead",
+  "id": "salesforce-ondo-tokenized-stock",
+  "ret": -0.31592847209006003,
+  "points": 2160
+ },
+ {
+  "group": "dead",
+  "id": "bullcat-3",
+  "ret": -0.5135769185505646,
+  "points": 300
+ },
+ {
+  "group": "dead",
+  "id": "maya",
+  "ret": -0.4812053324793617,
+  "points": 1529
+ },
+ {
+  "group": "dead",
+  "id": "bullcat-2",
+  "ret": -0.5717299598499397,
+  "points": 470
+ },
+ {
+  "group": "dead",
+  "id": "haier-smart-home-xstock",
+  "ret": null,
+  "points": 0
+ },
+ {
+  "group": "dead",
+  "id": "lowe-s-ondo-tokenized",
+  "ret": 0.20220174427018178,
+  "points": 173
+ },
+ {
+  "group": "dead",
+  "id": "bagwork-2",
+  "ret": -0.9958414766421363,
+  "points": 1196
+ },
+ {
+  "group": "dead",
+  "id": "ai-community",
+  "ret": -0.5242388011593586,
+  "points": 1228
+ },
+ {
+  "group": "dead",
+  "id": "tsakos-energy-navigation-ondo-tokenized",
+  "ret": 0.07340777414206401,
+  "points": 684
+ },
+ {
+  "group": "dead",
+  "id": "10m-mcap-before-valentines",
+  "ret": -0.3397022895431805,
+  "points": 105
+ },
+ {
+  "group": "dead",
+  "id": "ellie",
+  "ret": -0.37366074316853004,
+  "points": 1895
+ },
+ {
+  "group": "dead",
+  "id": "edwin",
+  "ret": -0.38669101594639166,
+  "points": 2160
+ },
+ {
+  "group": "dead",
+  "id": "assdaq",
+  "ret": -0.33018993220511006,
+  "points": 2160
+ },
+ {
+  "group": "dead",
+  "id": "opaium",
+  "ret": -0.5017903564566528,
+  "points": 2141
+ },
+ {
+  "group": "dead",
+  "id": "liberty-media-xstock",
+  "ret": null,
+  "points": 0
+ },
+ {
+  "group": "dead",
+  "id": "virus-2",
+  "ret": -0.5560953931724729,
+  "points": 1708
+ },
+ {
+  "group": "dead",
+  "id": "maryjanecoin",
+  "ret": -0.5169507487143697,
+  "points": 151
+ }
+]
