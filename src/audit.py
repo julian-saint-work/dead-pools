@@ -70,17 +70,39 @@ def run(series: dict, days: list[int]) -> dict:
             "return_pct": round((end / BANKROLL - 1) * 100, 2), **ledger.report()}
 
 
+def load_replay(path: pathlib.Path):
+    import gzip
+    with gzip.open(path, "rt") as f:
+        blob = json.load(f)
+    series = {cid: {"px": {int(d): v for d, v in s["px"].items()},
+                    "vol": {int(d): v for d, v in s["vol"].items()},
+                    "days": sorted(int(d) for d in s["px"])}
+              for cid, s in blob["series"].items()}
+    return series, blob.get("excluded", {})
+
+
 def main():
     root = pathlib.Path(__file__).resolve().parents[1]
     ids = json.loads((root / "data" / "universe400.json").read_text())
     cache = root / "hist365p"
+    replay = root / "data" / "replay" / "universe400.json.gz"
     series, excluded = {}, Counter()
-    for cid in ids:
-        s, why = load(cache, cid)
-        if s is None:
-            excluded[why] += 1
-        else:
-            series[cid] = s
+    if cache.is_dir() and any(cache.iterdir()):
+        for cid in ids:
+            s, why = load(cache, cid)
+            if s is None:
+                excluded[why] += 1
+            else:
+                series[cid] = s
+    elif replay.exists():
+        series, why = load_replay(replay)
+        excluded.update({k: 0 for k in []} or {})
+        for reason in why.values():
+            excluded[reason] += 1
+        print(f"no history cache; replaying frozen inputs from {replay.name}", file=sys.stderr)
+    else:
+        sys.exit("no history: run src/fetch_365.py with COINGECKO_KEY, "
+                 "or restore data/replay/universe400.json.gz")
 
     days = sorted({d for s in series.values() for d in s["days"]})
     end_day = days[-1]
